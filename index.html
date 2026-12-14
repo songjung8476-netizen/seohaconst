@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>주식회사 서하건설</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f6;
+      --navy: #0e223d;
+      --navy-mid: #1a385f;
+      --steel: #4a5d75;
+      --ink: #111827;
+      --muted: #5b6778;
+      --line: #dce3ec;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --hero-text: #f8fafc;
+      --hero-sub: #cbd5e1;
+      --shadow: 0 10px 30px rgba(14, 34, 61, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1320;
+        --surface: #121d2f;
+        --surface-alt: #18263d;
+        --navy: #091526;
+        --navy-mid: #163052;
+        --steel: #94a3b8;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --line: #23334d;
+        --accent: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.15);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Nav */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 34, 61, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .brand-logo-wrap {
+      background: #ffffff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+    }
+
+    .brand-logo-wrap img {
+      height: 28px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    nav.nav-links {
+      display: none;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: #dbe4f0;
+    }
+
+    nav.nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      padding: 7px 14px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 720px) {
+      nav.nav-links {
+        display: flex;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #0b1c33 0%, #143258 60%, #1d4473 100%);
+      color: var(--hero-text);
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .hero {
+        padding: 88px 0 76px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+      line-height: 1.24;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: #fbbf24;
+    }
+
+    .hero p {
+      color: var(--hero-sub);
+      font-size: 1rem;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .hero-panel {
+      background: rgba(9, 21, 38, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-logo-box {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-box img {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .hero-stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .hero-stat {
+      border-left: 2px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .hero-stat small {
+      display: block;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .hero-stat strong {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-bg-svg {
+      position: absolute;
+      right: -40px;
+      bottom: -30px;
+      width: 420px;
+      height: 280px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-eyebrow {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Business Cards */
+    .cards-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 760px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .biz-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .biz-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+
+    .biz-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .biz-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .biz-tags {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .biz-tags span {
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--steel);
+      font-weight: 600;
+    }
+
+    /* Company Info & Values */
+    .split-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    @media (min-width: 800px) {
+      .split-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .info-table tr {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .info-table th {
+      width: 120px;
+      text-align: left;
+      padding: 12px 8px 12px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+      vertical-align: top;
+    }
+
+    .info-table td {
+      padding: 12px 0;
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+
+    .promise-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .promise-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+    }
+
+    .promise-num {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .promise-item strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 2px;
+    }
+
+    .promise-item span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Location & Contact */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 20px;
+    }
+
+    @media (min-width: 760px) {
+      .contact-box {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+      }
+    }
+
+    .contact-detail {
+      display: grid;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
+
+    .contact-detail div strong {
+      display: inline-block;
+      min-width: 72px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-copy {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .copy-msg {
+      font-size: 0.82rem;
+      color: var(--accent);
+      min-height: 18px;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 28px 0 36px;
+      font-size: 0.83rem;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-inner strong {
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+
+    .draft-banner {
+      background: var(--accent-soft);
+      border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+      color: var(--ink);
+      font-size: 0.83rem;
+      padding: 9px 16px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="draft-banner">
+    <strong>㈜서하건설 홈페이지 시안</strong> · 대표 전화번호·이메일은 확정 후 바로 반영할 수 있어요.
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo-wrap">
+          <img src="logo.jpg" alt="서하건설 로고" />
+        </span>
+        <span>주식회사 서하건설</span>
+      </a>
+      <nav class="nav-links" aria-label="주 메뉴">
+        <a href="#business">사업분야</a>
+        <a href="#company">회사소개</a>
+        <a href="#contact">오시는 길</a>
+      </nav>
+      <a href="#contact" class="nav-cta">견적·공사 문의</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <svg class="hero-bg-svg" viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M20 220 L110 130 L170 165 L270 70 L380 145" stroke="white" stroke-width="2" />
+        <path d="M20 245 L110 155 L170 190 L270 95 L380 170" stroke="white" stroke-width="1.2" stroke-dasharray="5 5" />
+        <rect x="240" y="30" width="90" height="190" stroke="white" stroke-width="1.5" />
+        <line x1="240" y1="75" x2="330" y2="75" stroke="white" stroke-width="1" />
+        <line x1="240" y1="120" x2="330" y2="120" stroke="white" stroke-width="1" />
+        <line x1="240" y1="165" x2="330" y2="165" stroke="white" stroke-width="1" />
+      </svg>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">부산 강서구 에코델타시티 기반 · 전문건설 법인</div>
+          <h1>보이지 않는 땅속 기반부터<br /><span>정확하고 단단하게</span> 시공합니다</h1>
+          <p>
+            주식회사 서하건설은 부산 강서구 에코델타시티를 거점으로
+            상·하수도 설비공사, 하수관로 정비, 지반조성·포장공사를 수행하는 전문건설기업입니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#business" class="btn-primary">주요 사업분야 보기</a>
+            <a href="#company" class="btn-outline">기업 정보 확인</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-logo-box">
+            <img src="logo.jpg" alt="주식회사 서하건설 공식 로고" />
+          </div>
+          <div class="hero-stat-list">
+            <div class="hero-stat">
+              <small>상호</small>
+              <strong>㈜서하건설</strong>
+            </div>
+            <div class="hero-stat">
+              <small>대표이사</small>
+              <strong>송정화</strong>
+            </div>
+            <div class="hero-stat">
+              <small>납입자본금</small>
+              <strong>1억 5,000만 원</strong>
+            </div>
+            <div class="hero-stat">
+              <small>본점 소재지</small>
+              <strong>부산 에코델타시티</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="business">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">BUSINESS AREAS</div>
+          <h2>주요 사업 분야</h2>
+          <p>현장의 여건과 설계 기준에 맞춰 안전하고 빈틈없는 시공을 약속합니다.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="biz-card">
+            <div class="biz-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </div>
+            <h3>상·하수도 설비공사업</h3>
+            <p>
+              용수관 및 하수·우수관 부설, 노후 관로 세척 및 갱생,
+              현장 하수관로 정비사업 등 도시 물길 인프라를 정밀 시공합니다.
+            </p>
+            <div class="biz-tags">
+              <span>상하수도 관로</span>
+              <span>하수관로정비</span>
+              <span>배수 시설</span>
+            </div>
+          </article>
+
+          <article class="biz-card">
+            <div class="biz-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 17 12 22 21 17"></polygon>
+                <polygon points="3 12 12 17 21 12"></polygon>
+                <polygon points="12 2 3 7 12 12 21 7 12 2"></polygon>
+              </svg>
+            </div>
+            <h3>지반조성·포장공사업</h3>
+            <p>
+              부지 정지 및 토공 작업, 지반 다짐, 도로 아스콘 및 콘크리트 포장까지
+              안정적인 기초와 평탄한 주행·작업 환경을 완성합니다.
+            </p>
+            <div class="biz-tags">
+              <span>토공·지반정지</span>
+              <span>도로 포장</span>
+              <span>부지 조성</span>
+            </div>
+          </article>
+
+          <article class="biz-card">
+            <div class="biz-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <path d="M6 12h4"></path>
+                <path d="M14 12h4"></path>
+              </svg>
+            </div>
+            <h3>기반시설 정비 · 장비 운용</h3>
+            <p>
+              부울경 지역 토목·관로 현장에 맞춘 공정 관리와 전문 건설장비 연계로
+              신속하고 책임 있는 현장 대응을 제공합니다.
+            </p>
+            <div class="biz-tags">
+              <span>기반시설 유지보수</span>
+              <span>건설장비 운영</span>
+              <span>부산·경남 현장</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="company">
+      <div class="container split-grid">
+        <div class="panel-card">
+          <div class="section-head" style="margin-bottom: 14px;">
+            <div class="section-eyebrow">COMPANY PROFILE</div>
+            <h2>기업 개요</h2>
+          </div>
+          <table class="info-table">
+            <tbody>
+              <tr>
+                <th>회사명</th>
+                <td>주식회사 서하건설</td>
+              </tr>
+              <tr>
+                <th>대표이사</th>
+                <td>송정화</td>
+              </tr>
+              <tr>
+                <th>설립일</th>
+                <td>2026년 12월 3일</td>
+              </tr>
+              <tr>
+                <th>사업자번호</th>
+                <td>813-87-04058</td>
+              </tr>
+              <tr>
+                <th>주요 업태·종목</th>
+                <td>건설업 (상하수도 설비공사업 · 포장 공사업 · 지반조성 포장)</td>
+              </tr>
+              <tr>
+                <th>소재지</th>
+                <td>부산광역시 강서구 에코2로 127, A1동 6층 F629호 (명지동, 에코델타시티 반도아이비플래닛)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-head" style="margin-bottom: 14px;">
+            <div class="section-eyebrow">CORE PRINCIPLES</div>
+            <h2>서하건설의 시공 원칙</h2>
+          </div>
+          <div class="promise-list">
+            <div class="promise-item">
+              <div class="promise-num">01</div>
+              <div>
+                <strong>기준을 지키는 정직한 공정</strong>
+                <span>설계 도서와 시방 기준을 철저히 준수하여 보이지 않는 관로·지반까지 안전하게 시공합니다.</span>
+              </div>
+            </div>
+            <div class="promise-item">
+              <div class="promise-num">02</div>
+              <div>
+                <strong>현장 중심의 신속한 대응</strong>
+                <span>부산 강서구 에코델타시티 거점을 바탕으로 부울경 현장의 요구에 빠르고 유연하게 대응합니다.</span>
+              </div>
+            </div>
+            <div class="promise-item">
+              <div class="promise-num">03</div>
+              <div>
+                <strong>끝까지 책임지는 사후 관리</strong>
+                <span>착공부터 준공, 하자 관리까지 발주처가 신뢰할 수 있는 파트너가 되겠습니다.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">LOCATION & CONTACT</div>
+          <h2>오시는 길 · 문의</h2>
+          <p>견적 문의 및 시공 상담은 아래 연락처로 편하게 연락해 주세요.</p>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-detail">
+            <div><strong>주소</strong> 부산광역시 강서구 에코2로 127, A1동 6층 F629호 (에코델타시티 반도아이비플래닛)</div>
+            <div><strong>대표전화</strong> 010-7470-0101 (유선번호 개통 시 교체)</div>
+            <div><strong>운영시간</strong> 평일 09:00 ~ 18:00 (주말·공휴일 휴무)</div>
+          </div>
+          <div class="contact-actions">
+            <a href="tel:010-7470-0101" class="btn-primary" style="text-align:center;">대표전화 바로 연결하기</a>
+            <a href="prompt:서하건설 홈페이지 시안에 대표 전화번호나 문구를 수정하고 싶어요." class="btn-copy" style="text-align:center;">시안 내용 수정 요청하기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>주식회사 서하건설</strong>
+      <span>대표이사: 송정화 · 사업자등록번호: 813-87-04058 · 법인등록번호: 180111-0170161</span>
+      <span>부산광역시 강서구 에코2로 127, A1동 6층 F629호 (명지동, 에코델타시티 반도아이비플래닛)</span>
+      <span>© 2026 SEOHA CONSTRUCTION Co., Ltd. All rights reserved.</span>
+    </div>
+  </footer>
+
+
+</body>
+</html>
